@@ -1,159 +1,41 @@
-# Learning Diary – Front-End Development Course
+Lappeenranta-Lahti University of Technology LUT
+Software Development Skills Front-End, Online course
+Jannatun Nur Zinia,  002682031
 
-> This diary documents my progress, challenges, and solutions session by session.
 
----
+LEARNING DIARY – FRONT-END MODULE
 
-## Session 1 – Environment Setup & Base HTML
 
-**Date:** Week 1
+Date: Week 1 – Environment Setup
+Activity: Video lecture: Introduction and Base HTML [0:00]. Set up VS Code editor, installed Live Server extension, created base HTML file with correct document structure and viewport meta tag.
+Learning outcome: I learned how to set up a professional coding environment and understood the importance of the viewport meta tag for responsive design. Semantic HTML elements like <header>, <nav>, <section> and <footer> make code more readable and accessible than using <div> for everything.
 
-**What I learned:**
-- How to set up VS Code as a code editor with useful extensions (Live Server, Prettier)
-- The basic structure of an HTML document: `<!DOCTYPE html>`, `<head>`, `<body>`
-- What responsive design means: the site should look good on mobile, tablet, and desktop
-- The `<meta name="viewport">` tag is essential for responsive design on mobile devices
-- How semantic HTML elements like `<header>`, `<nav>`, `<section>`, `<footer>` make code cleaner and more accessible
+Date: Week 1 – Core CSS and Variables
+Activity: Video lecture: Links and Core CSS [19:20]. Created the homepage HTML markup and linked a CSS stylesheet. Learned about CSS custom properties (variables) and how to use them for consistent colours across the project.
+Learning outcome: CSS variables defined in :root (e.g. --color-primary: #2e7d32) allow me to change a colour in one place and have it update everywhere on the site. This is much more maintainable than repeating the same hex code throughout the stylesheet. I also learned about the CSS box model and why box-sizing: border-box is set globally.
 
-**Problems faced:**
-- My Live Server extension did not auto-refresh when I saved files.
-- I was confused about when to use `<div>` vs semantic elements like `<section>`.
+Date: Week 2 – Buttons and Utility Classes
+Activity: Video lecture: Buttons & Utility Classes [31:00]. Created reusable button styles using CSS classes. Built a pure CSS hamburger menu button using three <span> elements and CSS transforms.
+Learning outcome: Utility classes are small, single-purpose CSS classes that can be combined on one element (e.g. .btn .btn-primary .btn-sm). The transition property makes hover effects smooth — I learned it must be placed on the element itself, not only on the :hover rule. The transform: translateY(-2px) trick gives buttons a lift effect on hover.
 
-**How I solved them:**
-- Restarting VS Code fixed the Live Server issue.
-- I learned that semantic elements like `<section>` and `<article>` describe the *meaning* of content, while `<div>` is a generic container with no meaning. Using semantic HTML is better practice.
+Date: Week 2 – CSS Grid and Cards
+Activity: Video lecture: CSS Grid & Cards [56:00]. Built product cards and used CSS Grid to display them in a uniform 3-column layout. Added shop elements including prices and buttons.
+Learning outcome: CSS Grid is a two-dimensional layout system. grid-template-columns: repeat(3, 1fr) creates three equal columns. I learned the difference between Flexbox (one direction: row OR column) and Grid (two directions: rows AND columns). Using display: flex with flex-direction: column inside cards lets the description grow to push the footer button to the bottom consistently.
 
----
+Date: Week 3 – FAQ Accordion
+Activity: Video lecture: FAQ Elements [1:12:20]. Added a FAQ section with an interactive accordion that expands and collapses answers. Built a footer with four-column navigation links.
+Learning outcome: An accordion is built using max-height: 0 with overflow: hidden. Animating max-height (not height) allows CSS transitions to work smoothly. JavaScript classList.toggle() adds or removes a CSS class to show/hide content. I also learned that only one accordion item should be open at a time — achieved by closing all items first before opening the clicked one.
 
-## Session 2 – Links and Core CSS
+Date: Week 3 – Mobile Menu and Responsiveness
+Activity: Video lecture: Mobile Menu & Responsiveness [1:47:05]. Added media queries for mobile and tablet screens. Made the navigation collapse into a hamburger menu on small screens using JavaScript to toggle a CSS class.
+Learning outcome: Media queries apply styles only at certain screen widths: @media (max-width: 620px) targets mobile screens. On mobile, the desktop nav is hidden with display: none and the hamburger button appears with display: flex. The grid changes from 3 columns to 1 column: grid-template-columns: 1fr. I also understood the difference between mobile-first and desktop-first CSS approaches.
 
-**What I learned:**
-- How to link a CSS file to HTML using `<link rel="stylesheet" href="style.css">`
-- CSS variables (custom properties): defined with `--variable-name` and used with `var(--variable-name)`
-- Variables make it easy to change colours across the whole site in one place
-- How CSS selectors work: element, class (`.class`), ID (`#id`), descendant (`.parent .child`)
-- The CSS box model: every element has content, padding, border, and margin
+Date: Week 4 – Website Deployment
+Activity: Video lecture: Website Deployment [Part 7]. Deployed the finished website using GitHub Pages directly from the GitHub repository. Configured the Pages settings and verified the live URL.
+Learning outcome: GitHub Pages hosts static websites for free from a public repository. The index.html must be at the root of the selected folder. After enabling Pages (Settings → Pages → Deploy from branch → main), the site is live at https://username.github.io/repository-name within a few minutes. I learned to always use relative paths in HTML (href='style.css' not href='/style.css') to avoid broken links on the hosted version.
 
-**Problems faced:**
-- My CSS changes were not showing in the browser — it kept loading old styles.
-- I did not understand why my margins were collapsing unexpectedly.
 
-**How I solved them:**
-- Hard-refreshing the browser with Ctrl+Shift+R cleared the cache and showed updated styles.
-- Margin collapsing happens between block elements. Using `padding` instead of `margin` on the parent element, or adding `overflow: hidden`, prevents this.
-
----
-
-## Session 3 – Buttons & Utility Classes
-
-**What I learned:**
-- How to create reusable button styles using CSS classes
-- Utility classes are small, single-purpose classes (like `.text-center`, `.btn-sm`) that can be combined
-- CSS transitions: `transition: all 0.25s ease` makes hover effects smooth
-- The `transform: translateY(-2px)` trick gives buttons a "lift" on hover
-- `cursor: pointer` is important on buttons and links for good UX
-
-**Problems faced:**
-- My button hover effect was jumpy and not smooth.
-- I had trouble creating the mobile hamburger menu button in pure CSS.
-
-**How I solved them:**
-- I forgot to add `transition` to the button. Adding `transition: all 0.25s ease` made it smooth.
-- The hamburger is made of three `<span>` elements styled as lines. JavaScript toggles a class that rotates the top and bottom lines into an X shape using `transform: rotate()`.
-
----
-
-## Session 4 – CSS Grid & Cards
-
-**What I learned:**
-- CSS Grid is a two-dimensional layout system for rows AND columns
-- `display: grid` activates Grid on a container
-- `grid-template-columns: repeat(3, 1fr)` creates 3 equal columns
-- `gap` controls the space between grid items
-- How to build card components: image area, body with title and description, footer with price and button
-- `flex-direction: column` inside cards lets the description grow and push the button to the bottom
-
-**Problems faced:**
-- My cards were different heights depending on how much text they had.
-- I could not get the price and button to always sit at the bottom of the card.
-
-**How I solved them:**
-- Setting `display: flex; flex-direction: column` on `.card-body` and `flex: 1` on the description paragraph makes the description expand to fill space, pushing the footer down consistently.
-
----
-
-## Session 5 – FAQ Accordion
-
-**What I learned:**
-- An accordion is a UI pattern where clicking a heading expands hidden content below it
-- `max-height: 0` with `overflow: hidden` hides content; animating `max-height` to a large value reveals it smoothly
-- JavaScript `classList.toggle()` adds or removes a CSS class, which is the cleanest way to handle show/hide
-- The difference between `display: none` (removes from layout) and `max-height: 0` (keeps in layout but invisible) — the latter allows CSS transitions
-- How to add a footer with multiple columns of navigation links
-
-**Problems faced:**
-- Multiple accordion items could be open at the same time, which looked messy.
-- My transition was not working on `height` (only `max-height` is animatable).
-
-**How I solved them:**
-- In the JavaScript function, I first close ALL accordion items before opening the clicked one. This ensures only one is open at a time.
-- Switching from `height` to `max-height` with `overflow: hidden` made the animation work.
-
----
-
-## Session 6 – Mobile Menu & Responsiveness
-
-**What I learned:**
-- Media queries: `@media (max-width: 620px) { ... }` applies styles only on small screens
-- Mobile-first vs desktop-first approaches — I used desktop-first (writing desktop styles first, then overriding for mobile)
-- `flex-wrap: wrap` allows flex items to wrap to the next line on small screens
-- `grid-template-columns: 1fr` collapses a multi-column grid to a single column on mobile
-- How to hide the desktop nav and show a hamburger button on mobile using `display: none` and `display: flex`
-- The viewport meta tag must be present for media queries to work on real mobile devices
-
-**Problems faced:**
-- My hamburger menu appeared on desktop too.
-- The mobile nav was covering content when open because it was not positioned correctly.
-
-**How I solved them:**
-- Adding `display: none` to `.menu-btn` in the base CSS hides it on desktop. The media query then sets it to `display: flex` only on small screens.
-- Setting `position: absolute` on the mobile nav and `top: var(--header-h)` places it directly below the header without pushing page content down.
-
----
-
-## Session 7 – Website Deployment
-
-**What I learned:**
-- GitHub Pages lets you host a static website for free directly from a GitHub repository
-- The site must have an `index.html` at the root (or in a `/docs` folder) for GitHub Pages to find it
-- To deploy: Settings → Pages → Source: Deploy from branch → select `main` → Save
-- The live URL follows the pattern: `https://username.github.io/repository-name`
-- Every time you push a new commit, GitHub Pages automatically rebuilds and updates the site
-
-**Problems faced:**
-- My site gave a 404 error after enabling GitHub Pages.
-- CSS styles were not loading on the deployed site.
-
-**How I solved them:**
-- The `index.html` was inside a subfolder. Moving it to the repository root (or changing the Pages source to the correct folder) fixed the 404.
-- My CSS link used an absolute path starting with `/`. On GitHub Pages the root is different, so using a relative path (`href="style.css"`) fixed the missing styles.
-
----
-
-## Summary & Reflections
-
-**What went well:**
-- CSS variables made it very easy to keep colours consistent across the whole project.
-- Breaking the page into clear sections (hero, features, products, FAQ, contact, footer) made the code much easier to manage.
-- The accordion and cart JavaScript features made the site feel genuinely interactive.
-
-**What I would do differently:**
-- Plan the mobile layout before writing desktop CSS — mobile-first would have been cleaner.
-- Commit to Git more frequently: I sometimes worked for a long time before committing.
-
-**Key takeaways:**
-1. CSS variables are essential for maintainable stylesheets.
-2. Flexbox = one direction (row or column). Grid = two directions (rows AND columns).
-3. Always test on mobile — things that look fine on desktop often break on small screens.
-4. `transition` must be on the element itself, not just the `:hover` rule.
-5. Semantic HTML matters: use the right element for the right job.
+Summary and Reflections
+Throughout this course I built a complete responsive plant shop website from scratch using HTML, CSS, and JavaScript. The most valuable skills I gained were CSS Grid and Flexbox for layout, CSS variables for maintainable styles, media queries for responsiveness, and deploying a live website with GitHub Pages.
+The biggest challenge was understanding when to use Flexbox versus Grid. I learned that Flexbox is best for one-dimensional layouts (a row of buttons, a column of form fields) while Grid is best for two-dimensional layouts (a product grid, a multi-column footer). Another key lesson was that CSS transitions must be on the element itself, not only on the :hover state.
+Going forward I would apply a mobile-first approach from the start, which means writing base styles for mobile and using min-width media queries to add desktop styles. This tends to produce cleaner, more maintainable CSS than the desktop-first approach I used here.
