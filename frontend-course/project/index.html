@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bloom & Co. – Plant Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo">🌿 Bloom &amp; Co.</div>
+
+      <!-- Hamburger button (mobile) -->
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#home"     class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Shop</a>
+        <a href="#about"    class="nav-link">About</a>
+        <a href="#faq"      class="nav-link">FAQ</a>
+        <a href="#contact"  class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <h1 class="hero-title">Bring Nature<br/>Into Your Home</h1>
+      <p class="hero-subtitle">Handpicked plants, pots &amp; accessories delivered to your door.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary">Shop Now</a>
+        <a href="#about"    class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES (Flexbox) ===== -->
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">🚚</span>
+        <h3>Free Delivery</h3>
+        <p>On all orders over €40</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌱</span>
+        <h3>Sustainably Grown</h3>
+        <p>Eco-friendly from seed to shelf</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💚</span>
+        <h3>Plant Guarantee</h3>
+        <p>30-day health guarantee</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📦</span>
+        <h3>Safe Packaging</h3>
+        <p>Every plant arrives safely</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS (CSS Grid) ===== -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-title">Our Plants</h2>
+      <p class="section-subtitle">A curated selection of indoor favourites</p>
+
+      <div class="products-grid">
+
+        <div class="card">
+          <div class="card-img" style="background:#c8e6c9">🪴</div>
+          <div class="card-body">
+            <span class="badge">Bestseller</span>
+            <h3 class="card-title">Monstera Deliciosa</h3>
+            <p class="card-desc">The iconic split-leaf plant. Easy care, big impact.</p>
+            <div class="card-footer">
+              <span class="price">€24.90</span>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:#fff9c4">🌵</div>
+          <div class="card-body">
+            <span class="badge badge-new">New</span>
+            <h3 class="card-title">Golden Cactus</h3>
+            <p class="card-desc">Low maintenance and full of personality. Perfect for beginners.</p>
+            <div class="card-footer">
+              <span class="price">€12.50</span>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:#f8bbd0">🌸</div>
+          <div class="card-body">
+            <h3 class="card-title">Peace Lily</h3>
+            <p class="card-desc">Elegant white blooms, great for low light spaces.</p>
+            <div class="card-footer">
+              <span class="price">€18.00</span>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:#b2ebf2">🪻</div>
+          <div class="card-body">
+            <span class="badge">Popular</span>
+            <h3 class="card-title">Lavender Pot</h3>
+            <p class="card-desc">Fragrant and calming. Loves a sunny windowsill.</p>
+            <div class="card-footer">
+              <span class="price">€14.90</span>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:#d7ccc8">🌿</div>
+          <div class="card-body">
+            <h3 class="card-title">Pothos Vine</h3>
+            <p class="card-desc">Fast-growing trailing plant, perfect for shelves.</p>
+            <div class="card-footer">
+              <span class="price">€9.90</span>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:#dcedc8">🌴</div>
+          <div class="card-body">
+            <span class="badge badge-new">New</span>
+            <h3 class="card-title">Parlour Palm</h3>
+            <p class="card-desc">Tropical vibes for any corner of your home.</p>
+            <div class="card-footer">
+              <span class="price">€29.90</span>
+              <button class="btn btn-primary btn-sm" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /products-grid -->
+
+      <!-- Cart counter -->
+      <div class="cart-bar" id="cartBar">
+        🛒 <span id="cartCount">0</span> item(s) in cart —
+        <strong id="cartTotal">€0.00</strong>
+        <button class="btn btn-outline btn-sm" onclick="clearCart()">Clear</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container about-flex">
+      <div class="about-text">
+        <h2 class="section-title">Our Story</h2>
+        <p>Bloom &amp; Co. started in 2018 in a small Helsinki greenhouse. We believe everyone deserves a green corner — whether you have a sprawling garden or a tiny apartment windowsill.</p>
+        <p>Every plant in our shop is hand-selected, sustainably grown, and carefully packaged so it arrives at your door healthy and happy.</p>
+        <a href="#products" class="btn btn-primary">Shop the Collection</a>
+      </div>
+      <div class="about-visual">
+        <div class="about-emoji">🌿🪴🌸<br/>🌵💚🌴<br/>🌱🪻🌼</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ (Accordion) ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+
+      <div class="accordion">
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            How do you deliver the plants?
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>We use specialist plant couriers who know how to handle living cargo. Every plant is wrapped in protective paper and placed in a sturdy cardboard box with ventilation holes. Delivery takes 2–4 business days within Finland.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            What if my plant arrives damaged?
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>We offer a 30-day health guarantee. If your plant arrives damaged or dies within 30 days due to a quality issue, contact us with a photo and we will send a replacement free of charge.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            Do you ship outside Finland?
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>Currently we ship within Finland only. We are working on expanding to Sweden and Estonia in 2025. Sign up to our newsletter to be the first to know!</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            How do I care for my new plant?
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>Every order comes with a printed care card specific to your plant. You can also find detailed guides on our blog. Our customer care team is always happy to answer plant questions via email.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            Can I return a plant?
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>Because plants are living things, we cannot accept returns. However, if you are unhappy for any reason please contact us — we always try to find a solution that works for you.</p>
+          </div>
+        </div>
+
+      </div><!-- /accordion -->
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Questions? We'd love to hear from you.</p>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <p>📧 hello@bloomandco.fi</p>
+          <p>📞 +358 40 123 4567</p>
+          <p>📍 Mannerheimintie 12, Helsinki</p>
+          <p>🕐 Mon–Fri 9:00–17:00</p>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <input type="text"  class="form-input" placeholder="Your name"    required />
+          <input type="email" class="form-input" placeholder="Your email"   required />
+          <textarea class="form-input form-textarea" placeholder="Your message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-success" id="formSuccess">✅ Message sent! We'll reply within 24 hours.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">🌿 Bloom &amp; Co.</div>
+        <p>Bringing nature home since 2018.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#products">All Plants</a>
+        <a href="#products">Bestsellers</a>
+        <a href="#products">New Arrivals</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#about">Our Story</a>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Bloom &amp; Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
